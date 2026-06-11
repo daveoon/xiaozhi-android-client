@@ -23,6 +23,9 @@ migrate_working_dir/
 # is commented out by default.
 #.vscode/
 
+# Flutter DevTools
+devtools_options.yaml
+
 # Flutter/Dart/Pub related
 **/doc/api/
 **/ios/Flutter/.last_build_id
@@ -97,6 +100,7 @@ coverage/
 # Temporary files
 .temp/
 .cache/
+.codegraph/
 
 # Local configuration
 .env*
