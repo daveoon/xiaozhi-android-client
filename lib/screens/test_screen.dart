@@ -45,7 +45,7 @@ class TestScreenState extends State<TestScreen> {
     final config = Provider.of<ConfigProvider>(context, listen: false);
 
     if (config.difyConfig == null) {
-      _addLog('错误: Dify API配置未设置!');
+      _addLog('Error: Dify API not configured!');
       return;
     }
 
@@ -54,12 +54,12 @@ class TestScreenState extends State<TestScreen> {
       _logs.clear();
     });
 
-    _addLog('开始测试会话一致性...');
+    _addLog('Starting session consistency test...');
 
     try {
       // 创建一个测试会话ID
       final sessionId = const Uuid().v4();
-      _addLog('使用会话ID: $sessionId');
+      _addLog('Using session ID: $sessionId');
 
       final difyService = await DifyService.create(
         apiKey: config.difyConfig!.apiKey,
@@ -67,13 +67,13 @@ class TestScreenState extends State<TestScreen> {
       );
 
       // 发送第一条消息
-      _addLog('发送第一条消息');
+      _addLog('Sending first message');
       final response1 = await difyService.sendMessage(
-        '这是测试消息1',
+        'This is test message 1',
         sessionId: sessionId,
       );
       _addLog(
-        '收到回复: ${response1.substring(0, math.min(20, response1.length))}...',
+        'Received reply: ${response1.substring(0, math.min(20, response1.length))}...',
       );
       await _printCurrentSessions();
 
@@ -81,13 +81,13 @@ class TestScreenState extends State<TestScreen> {
       await Future.delayed(const Duration(seconds: 1));
 
       // 发送第二条消息
-      _addLog('发送第二条消息');
+      _addLog('Sending second message');
       final response2 = await difyService.sendMessage(
-        '这是测试消息2',
+        'This is test message 2',
         sessionId: sessionId,
       );
       _addLog(
-        '收到回复: ${response2.substring(0, math.min(20, response2.length))}...',
+        'Received reply: ${response2.substring(0, math.min(20, response2.length))}...',
       );
       await _printCurrentSessions();
 
@@ -95,21 +95,21 @@ class TestScreenState extends State<TestScreen> {
       await Future.delayed(const Duration(seconds: 1));
 
       // 发送第三条消息
-      _addLog('发送第三条消息');
+      _addLog('Sending third message');
       final response3 = await difyService.sendMessage(
-        '这是测试消息3',
+        'This is test message 3',
         sessionId: sessionId,
       );
       _addLog(
-        '收到回复: ${response3.substring(0, math.min(20, response3.length))}...',
+        'Received reply: ${response3.substring(0, math.min(20, response3.length))}...',
       );
 
       // 打印结果
       await _printCurrentSessions();
 
-      _addLog('测试完成');
+      _addLog('Test completed');
     } catch (e) {
-      _addLog('测试失败: $e');
+      _addLog('Test failed: $e');
     } finally {
       setState(() {
         _isTesting = false;
@@ -121,7 +121,7 @@ class TestScreenState extends State<TestScreen> {
     final config = Provider.of<ConfigProvider>(context, listen: false);
 
     if (config.difyConfig == null) {
-      _addLog('错误: Dify API配置未设置!');
+      _addLog('Error: Dify API not configured!');
       return;
     }
 
@@ -130,12 +130,12 @@ class TestScreenState extends State<TestScreen> {
       _logs.clear();
     });
 
-    _addLog('开始测试会话重置...');
+    _addLog('Starting session reset test...');
 
     try {
       // 创建一个测试会话ID
       final sessionId = const Uuid().v4();
-      _addLog('使用会话ID: $sessionId');
+      _addLog('Using session ID: $sessionId');
 
       final difyService = await DifyService.create(
         apiKey: config.difyConfig!.apiKey,
@@ -143,41 +143,41 @@ class TestScreenState extends State<TestScreen> {
       );
 
       // 先发送一条消息
-      _addLog('发送重置前消息');
+      _addLog('Sending pre-reset message');
       final response1 = await difyService.sendMessage(
-        '这是重置前的消息',
+        'This is a pre-reset message',
         sessionId: sessionId,
       );
       _addLog(
-        '收到回复: ${response1.substring(0, math.min(20, response1.length))}...',
+        'Received reply: ${response1.substring(0, math.min(20, response1.length))}...',
       );
 
       // 打印当前会话ID
       await _printCurrentSessions();
 
       // 重置会话
-      _addLog('重置会话');
+      _addLog('Resetting session');
       await difyService.clearConversation(sessionId);
 
       // 打印重置后的会话ID
       await _printCurrentSessions();
 
       // 发送重置后的消息
-      _addLog('发送重置后消息');
+      _addLog('Sending post-reset message');
       final response2 = await difyService.sendMessage(
-        '这是重置后的消息',
+        'This is a post-reset message',
         sessionId: sessionId,
       );
       _addLog(
-        '收到回复: ${response2.substring(0, math.min(20, response2.length))}...',
+        'Received reply: ${response2.substring(0, math.min(20, response2.length))}...',
       );
 
       // 打印最终会话ID
       await _printCurrentSessions();
 
-      _addLog('测试完成');
+      _addLog('Test completed');
     } catch (e) {
-      _addLog('测试失败: $e');
+      _addLog('Test failed: $e');
     } finally {
       setState(() {
         _isTesting = false;
@@ -191,13 +191,13 @@ class TestScreenState extends State<TestScreen> {
       _logs.clear();
     });
 
-    _addLog('获取存储的会话ID...');
+    _addLog('Fetching stored session IDs...');
 
     try {
       await _printCurrentSessions();
-      _addLog('完成');
+      _addLog('Completed');
     } catch (e) {
-      _addLog('失败: $e');
+      _addLog('Failed: $e');
     } finally {
       setState(() {
         _isTesting = false;
@@ -209,14 +209,14 @@ class TestScreenState extends State<TestScreen> {
     final prefs = await SharedPreferences.getInstance();
     final mapJson = prefs.getString(_conversationMapKey);
     if (mapJson == null || mapJson.isEmpty) {
-      _addLog('没有存储的会话ID');
+      _addLog('No stored session IDs');
       return;
     }
 
     final Map<String, dynamic> loadedMap = jsonDecode(mapJson);
-    _addLog('存储的会话ID:');
+    _addLog('Stored session IDs:');
     loadedMap.forEach((sessionId, conversationId) {
-      _addLog('- 会话: $sessionId => 对话ID: $conversationId');
+      _addLog('- Session: $sessionId => conversation ID: $conversationId');
     });
   }
 
@@ -224,13 +224,13 @@ class TestScreenState extends State<TestScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Dify会话ID测试'),
+        title: const Text('Dify Session ID Test'),
         actions: [
           IconButton(
             icon: const Icon(Icons.delete),
             onPressed:
                 _logs.isEmpty ? null : () => setState(() => _logs.clear()),
-            tooltip: '清除日志',
+            tooltip: 'Clear logs',
           ),
         ],
       ),
@@ -243,21 +243,21 @@ class TestScreenState extends State<TestScreen> {
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _isTesting ? null : _testConsistentSession,
-                    child: const Text('测试会话一致性'),
+                    child: const Text('Test session consistency'),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _isTesting ? null : _testResetSession,
-                    child: const Text('测试会话重置'),
+                    child: const Text('Test session reset'),
                   ),
                 ),
                 const SizedBox(width: 8),
                 Expanded(
                   child: ElevatedButton(
                     onPressed: _isTesting ? null : _printStoredSessions,
-                    child: const Text('查看存储的会话'),
+                    child: const Text('View stored sessions'),
                   ),
                 ),
               ],
@@ -272,7 +272,7 @@ class TestScreenState extends State<TestScreen> {
 
   Widget _buildLogView() {
     if (_logs.isEmpty) {
-      return const Center(child: Text('没有日志，运行测试以查看结果。'));
+      return const Center(child: Text('No logs. Run a test to see results.'));
     }
 
     return Stack(
@@ -302,11 +302,12 @@ class TestScreenState extends State<TestScreen> {
   }
 
   Color _getLogColor(String log) {
-    if (log.contains('错误') || log.contains('失败')) {
+    final lower = log.toLowerCase();
+    if (lower.contains('error') || lower.contains('fail')) {
       return Colors.red;
-    } else if (log.contains('完成') || log.contains('成功')) {
+    } else if (lower.contains('completed') || lower.contains('success')) {
       return Colors.green;
-    } else if (log.contains('会话') || log.contains('对话ID')) {
+    } else if (lower.contains('session') || lower.contains('conversation id')) {
       return Colors.blue;
     } else {
       return Theme.of(context).textTheme.bodyLarge?.color ?? Colors.black;

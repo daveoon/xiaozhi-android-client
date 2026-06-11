@@ -55,7 +55,7 @@ void main() async {
 
   // 添加中文本地化支持
   timeago.setLocaleMessages('zh', timeago.ZhMessages());
-  timeago.setDefaultLocale('zh');
+  timeago.setDefaultLocale('en');
 
   // 在Android上设置高刷新率
   if (Platform.isAndroid) {

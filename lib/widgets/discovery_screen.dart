@@ -9,7 +9,7 @@ class DiscoveryScreen extends StatelessWidget {
       children: [
         AppBar(
           title: const Text(
-            '发现',
+            'Discover',
             style: TextStyle(
               fontWeight: FontWeight.bold,
               fontSize: 28,
@@ -32,7 +32,7 @@ class DiscoveryScreen extends StatelessWidget {
                 const Padding(
                   padding: EdgeInsets.fromLTRB(20, 16, 20, 16),
                   child: Text(
-                    '实用工具',
+                    'Tools',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -46,7 +46,7 @@ class DiscoveryScreen extends StatelessWidget {
                 const Padding(
                   padding: EdgeInsets.fromLTRB(20, 16, 20, 16),
                   child: Text(
-                    '精选推荐',
+                    'Recommended',
                     style: TextStyle(
                       fontSize: 18,
                       fontWeight: FontWeight.bold,
@@ -77,14 +77,14 @@ class DiscoveryScreen extends StatelessWidget {
       children: [
         _buildFeatureCard(
           context,
-          '阅读助手',
-          '高效理解和总结文章',
+          'Reading Assistant',
+          'Understand and summarize articles',
           Icons.menu_book_outlined,
           const Color(0xFFFF6D00),
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('阅读助手功能开发中...'),
+                content: Text('Reading Assistant is coming soon...'),
                 duration: Duration(seconds: 2),
               ),
             );
@@ -92,14 +92,14 @@ class DiscoveryScreen extends StatelessWidget {
         ),
         _buildFeatureCard(
           context,
-          '翻译工具',
-          '多语言实时翻译',
+          'Translator',
+          'Real-time multilingual translation',
           Icons.translate_outlined,
           const Color(0xFF2979FF),
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('翻译工具功能开发中...'),
+                content: Text('Translator is coming soon...'),
                 duration: Duration(seconds: 2),
               ),
             );
@@ -107,14 +107,14 @@ class DiscoveryScreen extends StatelessWidget {
         ),
         _buildFeatureCard(
           context,
-          '语音助手',
-          '智能语音交互',
+          'Voice Assistant',
+          'Smart voice interaction',
           Icons.mic_outlined,
           const Color(0xFF6200EA),
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('语音助手功能开发中...'),
+                content: Text('Voice Assistant is coming soon...'),
                 duration: Duration(seconds: 2),
               ),
             );
@@ -122,14 +122,14 @@ class DiscoveryScreen extends StatelessWidget {
         ),
         _buildFeatureCard(
           context,
-          '文档解析',
-          '智能分析文档内容',
+          'Document Analysis',
+          'Smart document content analysis',
           Icons.description_outlined,
           const Color(0xFF00BFA5),
           onTap: () {
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(
-                content: Text('文档解析功能开发中...'),
+                content: Text('Document Analysis is coming soon...'),
                 duration: Duration(seconds: 2),
               ),
             );
@@ -219,22 +219,22 @@ class DiscoveryScreen extends StatelessWidget {
         children: [
           _buildRecommendationCard(
             context,
-            'AI写作助手',
-            '让你的文章更专业',
+            'AI Writing Assistant',
+            'Make your writing more professional',
             'assets/images/writing.png',
             const Color(0xFFE91E63),
           ),
           _buildRecommendationCard(
             context,
-            '智能提醒',
-            '不错过重要事项',
+            'Smart Reminders',
+            'Never miss what matters',
             'assets/images/reminder.png',
             const Color(0xFF4CAF50),
           ),
           _buildRecommendationCard(
             context,
-            '语音笔记',
-            '随时随地记录灵感',
+            'Voice Notes',
+            'Capture ideas anywhere, anytime',
             'assets/images/voice_note.png',
             const Color(0xFF3F51B5),
           ),
@@ -273,7 +273,7 @@ class DiscoveryScreen extends StatelessWidget {
             onTap: () {
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(
-                  content: Text('$title 功能开发中...'),
+                  content: Text('$title is coming soon...'),
                   duration: const Duration(seconds: 2),
                 ),
               );
