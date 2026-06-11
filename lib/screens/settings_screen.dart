@@ -166,7 +166,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
-          tabs: const [Tab(text: 'General'), Tab(text: 'Dify'), Tab(text: 'MiniMax'), Tab(text: 'Xiaozhi')],
+          tabs: const [Tab(text: 'General'), Tab(text: 'Dify'), Tab(text: 'MiniMax'), Tab(text: 'TELOX AI')],
         ),
       ),
     );
@@ -1892,8 +1892,8 @@ class _SettingsScreenState extends State<SettingsScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildCard(
-                title: 'Xiaozhi Service Configuration',
-                subtitle: 'Manage Xiaozhi voice service configurations',
+                title: 'TELOX AI Service Configuration',
+                subtitle: 'Manage TELOX AI voice service configurations',
                 actionButton: ElevatedButton.icon(
                   onPressed: _showAddXiaozhiConfigDialog,
                   icon: const Icon(Icons.add, color: Colors.white, size: 18),
@@ -1920,7 +1920,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     if (xiaozhiConfigs.isEmpty)
                       const Padding(
                         padding: EdgeInsets.all(16),
-                        child: Center(child: Text('No Xiaozhi services yet — add one from the top right')),
+                        child: Center(child: Text('No TELOX AI services yet — add one from the top right')),
                       )
                     else
                       ...xiaozhiConfigs.map(
@@ -2187,7 +2187,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Add Xiaozhi Service',
+                          'Add TELOX AI Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2216,7 +2216,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Add a new Xiaozhi voice service configuration',
+                      'Add a new TELOX AI voice service configuration',
                       style: TextStyle(color: Colors.grey, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
@@ -2245,7 +2245,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       child: TextField(
                         controller: nameController,
                         decoration: InputDecoration(
-                          hintText: 'e.g. Home Xiaozhi',
+                          hintText: 'e.g. Home TELOX AI',
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -2427,7 +2427,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('Xiaozhi service added'),
+                            content: const Text('TELOX AI service added'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
@@ -2521,7 +2521,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Edit Xiaozhi Service',
+                          'Edit TELOX AI Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2537,7 +2537,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Modify the Xiaozhi voice service configuration',
+                      'Modify the TELOX AI voice service configuration',
                       style: TextStyle(color: Colors.grey, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
@@ -2566,7 +2566,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       child: TextField(
                         controller: nameController,
                         decoration: InputDecoration(
-                          hintText: 'e.g. Home Xiaozhi',
+                          hintText: 'e.g. Home TELOX AI',
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -2740,7 +2740,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('Xiaozhi service updated'),
+                            content: const Text('TELOX AI service updated'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
@@ -2826,7 +2826,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Delete Xiaozhi Service',
+                          'Delete TELOX AI Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2856,7 +2856,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('Xiaozhi service deleted'),
+                            content: const Text('TELOX AI service deleted'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(

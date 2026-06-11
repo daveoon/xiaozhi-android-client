@@ -1052,7 +1052,7 @@ class _ChatScreenState extends State<ChatScreen> {
   void _startRecording() async {
     if (widget.conversation.type != ConversationType.xiaozhi ||
         _xiaozhiService == null) {
-      _showCustomSnackbar('Voice is only available in Xiaozhi conversations');
+      _showCustomSnackbar('Voice is only available in TELOX AI conversations');
       setState(() {
         _isVoiceInputMode = false;
       });
@@ -1289,7 +1289,7 @@ class _ChatScreenState extends State<ChatScreen> {
           // 如果重连失败，提示用户
           if (!_xiaozhiService!.isConnected) {
             throw Exception(
-              "Could not connect to the Xiaozhi service. Check your network or service configuration.",
+              "Could not connect to the TELOX AI service. Check your network or service configuration.",
             );
           }
 

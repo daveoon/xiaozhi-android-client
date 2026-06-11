@@ -15,7 +15,7 @@ class XiaozhiConfigSelectorScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Select Xiaozhi service'),
+        title: const Text('Select TELOX AI service'),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),

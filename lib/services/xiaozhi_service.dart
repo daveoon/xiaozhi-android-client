@@ -198,7 +198,7 @@ class XiaozhiService {
       _dispatchEvent(
         XiaozhiServiceEvent(
           XiaozhiServiceEventType.error,
-          'Failed to connect to Xiaozhi service: $e',
+          'Failed to connect to TELOX AI service: $e',
         ),
       );
     }

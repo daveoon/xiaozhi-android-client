@@ -240,7 +240,7 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(
-                            'Please add a Xiaozhi service configuration in Settings first',
+                            'Please add a TELOX AI service configuration in Settings first',
                           ),
                         ),
                       );
@@ -320,7 +320,7 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'Xiaozhi Voice Chat',
+                          'TELOX AI Voice Chat',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
@@ -485,12 +485,12 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Select Xiaozhi service',
+                  'Select TELOX AI service',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Choose the Xiaozhi voice service to use',
+                  'Choose the TELOX AI voice service to use',
                   style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
                 ),
               ],
