@@ -11,6 +11,7 @@ import 'package:ai_assistant/services/dify_service.dart';
 
 // 引入main.dart中定义的常量
 import 'package:ai_assistant/main.dart' show enableDebugTools;
+import 'package:ai_assistant/utils/brand.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -166,7 +167,7 @@ class _SettingsScreenState extends State<SettingsScreen>
             fontWeight: FontWeight.w500,
             fontSize: 16,
           ),
-          tabs: const [Tab(text: 'General'), Tab(text: 'Dify'), Tab(text: 'MiniMax'), Tab(text: 'TELOX AI')],
+          tabs: const [Tab(text: 'General'), Tab(text: 'Dify'), Tab(text: 'MiniMax'), Tab(text: kBrandName)],
         ),
       ),
     );
@@ -1892,8 +1893,8 @@ class _SettingsScreenState extends State<SettingsScreen>
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               _buildCard(
-                title: 'TELOX AI Service Configuration',
-                subtitle: 'Manage TELOX AI voice service configurations',
+                title: '$kBrandName Service Configuration',
+                subtitle: 'Manage $kBrandName voice service configurations',
                 actionButton: ElevatedButton.icon(
                   onPressed: _showAddXiaozhiConfigDialog,
                   icon: const Icon(Icons.add, color: Colors.white, size: 18),
@@ -1920,7 +1921,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     if (xiaozhiConfigs.isEmpty)
                       const Padding(
                         padding: EdgeInsets.all(16),
-                        child: Center(child: Text('No TELOX AI services yet — add one from the top right')),
+                        child: Center(child: Text('No $kBrandName services yet — add one from the top right')),
                       )
                     else
                       ...xiaozhiConfigs.map(
@@ -2187,7 +2188,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Add TELOX AI Service',
+                          'Add $kBrandName Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2216,7 +2217,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Add a new TELOX AI voice service configuration',
+                      'Add a new $kBrandName voice service configuration',
                       style: TextStyle(color: Colors.grey, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
@@ -2245,7 +2246,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       child: TextField(
                         controller: nameController,
                         decoration: InputDecoration(
-                          hintText: 'e.g. Home TELOX AI',
+                          hintText: 'e.g. Home $kBrandName',
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -2427,7 +2428,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('TELOX AI service added'),
+                            content: Text('$kBrandName service added'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
@@ -2521,7 +2522,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Edit TELOX AI Service',
+                          'Edit $kBrandName Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2537,7 +2538,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Modify the TELOX AI voice service configuration',
+                      'Modify the $kBrandName voice service configuration',
                       style: TextStyle(color: Colors.grey, fontSize: 14),
                     ),
                     const SizedBox(height: 24),
@@ -2566,7 +2567,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       child: TextField(
                         controller: nameController,
                         decoration: InputDecoration(
-                          hintText: 'e.g. Home TELOX AI',
+                          hintText: 'e.g. Home $kBrandName',
                           hintStyle: TextStyle(color: Colors.grey.shade400),
                           contentPadding: const EdgeInsets.symmetric(
                             horizontal: 16,
@@ -2740,7 +2741,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('TELOX AI service updated'),
+                            content: Text('$kBrandName service updated'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(
@@ -2826,7 +2827,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         const Text(
-                          'Delete TELOX AI Service',
+                          'Delete $kBrandName Service',
                           style: TextStyle(
                             fontSize: 22,
                             fontWeight: FontWeight.bold,
@@ -2856,7 +2857,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                         Navigator.pop(context);
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: const Text('TELOX AI service deleted'),
+                            content: Text('$kBrandName service deleted'),
                             backgroundColor: Colors.green.shade600,
                             behavior: SnackBarBehavior.floating,
                             shape: RoundedRectangleBorder(

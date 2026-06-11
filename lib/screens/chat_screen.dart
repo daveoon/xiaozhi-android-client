@@ -20,6 +20,7 @@ import 'package:ai_assistant/screens/voice_call_screen.dart';
 import 'dart:convert';
 import 'dart:async';
 import 'package:path_provider/path_provider.dart';
+import 'package:ai_assistant/utils/brand.dart';
 
 class ChatScreen extends StatefulWidget {
   final Conversation conversation;
@@ -1052,7 +1053,7 @@ class _ChatScreenState extends State<ChatScreen> {
   void _startRecording() async {
     if (widget.conversation.type != ConversationType.xiaozhi ||
         _xiaozhiService == null) {
-      _showCustomSnackbar('Voice is only available in TELOX AI conversations');
+      _showCustomSnackbar('Voice is only available in $kBrandName conversations');
       setState(() {
         _isVoiceInputMode = false;
       });
@@ -1289,7 +1290,7 @@ class _ChatScreenState extends State<ChatScreen> {
           // 如果重连失败，提示用户
           if (!_xiaozhiService!.isConnected) {
             throw Exception(
-              "Could not connect to the TELOX AI service. Check your network or service configuration.",
+              "Could not connect to the $kBrandName service. Check your network or service configuration.",
             );
           }
 

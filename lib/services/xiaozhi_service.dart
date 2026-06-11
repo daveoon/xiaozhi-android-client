@@ -8,6 +8,7 @@ import 'package:flutter_sound/flutter_sound.dart';
 import '../services/xiaozhi_websocket_manager.dart';
 import '../utils/device_util.dart';
 import '../utils/audio_util.dart';
+import '../utils/brand.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 /// 小智服务事件类型
@@ -198,7 +199,7 @@ class XiaozhiService {
       _dispatchEvent(
         XiaozhiServiceEvent(
           XiaozhiServiceEventType.error,
-          'Failed to connect to TELOX AI service: $e',
+          'Failed to connect to $kBrandName service: $e',
         ),
       );
     }

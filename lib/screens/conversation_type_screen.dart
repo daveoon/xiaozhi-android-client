@@ -7,6 +7,7 @@ import 'package:ai_assistant/models/xiaozhi_config.dart';
 import 'package:ai_assistant/models/dify_config.dart';
 import 'package:ai_assistant/models/minimax_config.dart';
 import 'package:ai_assistant/screens/chat_screen.dart';
+import 'package:ai_assistant/utils/brand.dart';
 
 class ConversationTypeScreen extends StatefulWidget {
   const ConversationTypeScreen({super.key});
@@ -240,7 +241,7 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
                           content: Text(
-                            'Please add a TELOX AI service configuration in Settings first',
+                            'Please add a $kBrandName service configuration in Settings first',
                           ),
                         ),
                       );
@@ -320,7 +321,7 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
                         ),
                         const SizedBox(height: 20),
                         const Text(
-                          'TELOX AI Voice Chat',
+                          '$kBrandName Voice Chat',
                           style: TextStyle(
                             fontWeight: FontWeight.bold,
                             fontSize: 18,
@@ -485,12 +486,12 @@ class _ConversationTypeScreenState extends State<ConversationTypeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 const Text(
-                  'Select TELOX AI service',
+                  'Select $kBrandName service',
                   style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  'Choose the TELOX AI voice service to use',
+                  'Choose the $kBrandName voice service to use',
                   style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
                 ),
               ],

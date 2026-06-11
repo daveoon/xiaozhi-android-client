@@ -5,6 +5,7 @@ import 'package:ai_assistant/providers/conversation_provider.dart';
 import 'package:ai_assistant/models/conversation.dart';
 import 'package:ai_assistant/models/xiaozhi_config.dart';
 import 'package:ai_assistant/screens/chat_screen.dart';
+import 'package:ai_assistant/utils/brand.dart';
 
 class XiaozhiConfigSelectorScreen extends StatelessWidget {
   const XiaozhiConfigSelectorScreen({super.key});
@@ -15,7 +16,7 @@ class XiaozhiConfigSelectorScreen extends StatelessWidget {
     
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Select TELOX AI service'),
+        title: Text('Select $kBrandName service'),
       ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
